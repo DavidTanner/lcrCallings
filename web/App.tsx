@@ -158,7 +158,7 @@ export function WebApp({ auth, api, spreadsheetId: initialId, onSpreadsheetId, p
         )
         break
       case 'ready':
-        body = <Board api={api} spreadsheetId={spreadsheetId} rows={state.rows} members={state.members} rules={state.rules} pageUrl={pageUrl} ensureSignedIn={ensureSignedIn} />
+        body = <Board api={api} spreadsheetId={spreadsheetId} rows={state.rows} members={state.members} rules={state.rules} pageUrl={pageUrl} ensureSignedIn={ensureSignedIn} isSignedIn={auth.isSignedIn} />
         break
     }
   }

@@ -4,6 +4,7 @@ import type { SheetMember, SheetsClient } from '../src/background/sheets'
 import { CandidatesField, candidateName } from '../src/CandidatesField'
 import { type CallingRule, callingName } from '../src/lcr/callingRules'
 import { HolderStatusField, VACANT_COLOR } from '../src/HolderStatusField'
+import { useAutoRefresh } from '../src/useAutoRefresh'
 import { ShareLinkButton } from '../src/ShareLinkButton'
 import { type Candidate, type Consideration, HOLDER_STATUS_COLORS, tracking } from '../src/shared/consideration'
 import { message } from '../src/shared/errors'
@@ -40,10 +41,12 @@ export interface BoardProps {
   pageUrl: string
   /** Makes sure there's a Google token, signing in if needed; call it from a tap */
   ensureSignedIn: () => Promise<void>
+  /** Whether there's a Google token, so a refresh needn't sign in */
+  isSignedIn: () => boolean
 }
 
 /** Every calling in the sheet, with who is being considered for each, saving edits to the sheet */
-export function Board({ api, spreadsheetId, rows: initialRows, members: initialMembers, rules: initialRules, pageUrl, ensureSignedIn }: BoardProps) {
+export function Board({ api, spreadsheetId, rows: initialRows, members: initialMembers, rules: initialRules, pageUrl, ensureSignedIn, isSignedIn }: BoardProps) {
   const [callings, setCallings] = useState<CallingInfo[]>(initialRows)
   const [members, setMembers] = useState(initialMembers)
   const [rules, setRules] = useState(initialRules)
@@ -83,6 +86,11 @@ export function Board({ api, spreadsheetId, rows: initialRows, members: initialM
       setRefreshing(false)
     }
   }
+
+  // signing in opens a popup, which browsers block without a tap, so a timed refresh waits for one
+  useAutoRefresh(document, () => {
+    if (!refreshing && isSignedIn()) void refresh()
+  })
 
   const saveAgain = async () => {
     try {

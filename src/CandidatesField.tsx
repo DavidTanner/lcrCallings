@@ -1,7 +1,7 @@
 import { type ComboboxItem, type MantineSize, MultiSelect, Select, Stack, Text, Textarea } from '@mantine/core'
 import { memo, useMemo } from 'react'
 import { COLUMN_TITLE } from './page/enhance'
-import { type Candidate, isStatus, STATUSES } from './shared/consideration'
+import { type Candidate, isStatus, STATUS_COLORS, STATUSES } from './shared/consideration'
 import type { CallingInfo } from './useConsiderations'
 
 /** How many matching members the dropdown shows at once */
@@ -59,6 +59,8 @@ export interface CandidatesFieldProps {
 }
 
 const STATUS_OPTIONS = [...STATUSES]
+
+const statusStyle = (status: string | undefined) => isStatus(status) ? STATUS_COLORS[status] : undefined
 
 /** Picks who is being considered for one calling, with a status and notes on each */
 export const CandidatesField = memo(function CandidatesField({ row, candidates, options, names, loading, held, membersError, dropdownTarget, onChange, onPick, onUnpick, onDone, size = 'xs' }: CandidatesFieldProps) {
@@ -127,6 +129,9 @@ export const CandidatesField = memo(function CandidatesField({ row, candidates, 
               onChange={(value) => {
                 setStatus(c.id, value)
               }}
+              // the option's padding moves onto its label, so the label's color fills the whole row
+              styles={{ input: statusStyle(c.status), option: { padding: 0 } }}
+              renderOption={({ option }) => <Text size={size} w="100%" p="var(--combobox-option-padding)" style={{ borderRadius: 'inherit', ...statusStyle(option.value) }}>{option.label}</Text>}
               clearable
               comboboxProps={{ keepMounted: false, portalProps: { target: dropdownTarget } }}
             />

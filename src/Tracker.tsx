@@ -15,6 +15,7 @@ import { type Candidate, type Consideration, consideration, type Tracking } from
 import { message } from './shared/errors'
 import { spreadsheetUrl } from './shared/spreadsheet'
 import { useConsiderations } from './useConsiderations'
+import { useAutoRefresh } from './useAutoRefresh'
 import { useMemberOptions } from './useMemberOptions'
 
 export { SAVE_DELAY_MS } from './useConsiderations'
@@ -155,6 +156,10 @@ export function Tracker({ doc, api, spreadsheetId, initial, webUrl, onChangeShee
       setRefreshing(false)
     }
   }
+
+  useAutoRefresh(doc, () => {
+    if (!refreshing) void refresh()
+  })
 
   /** Adds a row to the sheet for every calling on the page that isn't in it yet */
   const syncAll = async () => {
