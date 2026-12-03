@@ -24,6 +24,23 @@ export type Status = typeof STATUSES[number]
 
 export const isStatus = (value: unknown): value is Status => STATUSES.includes(value as Status)
 
+const DARK = '#141413'
+
+/** Background and text colors a status is shown in, from resources/callingStatus.png; statuses left out keep the default look */
+export const STATUS_COLORS: Partial<Record<Status, { background: string, color: string }>> = {
+  'Submitted by Presidency': { background: '#e9e0ff', color: '#cd0037' },
+  'Discussion': { background: '#fedbdb', color: '#cd0037' },
+  'Pray about': { background: '#fef1bb', color: '#7f640c' },
+  'Schedule for Interview': { background: '#dbedfa', color: DARK },
+  'Submit to Stake': { background: '#dbedfa', color: DARK },
+  'Contacted for Interview': { background: '#fef1bb', color: DARK },
+  'Submitted to Stake': { background: '#ffe9c9', color: DARK },
+  'Interview Scheduled': { background: '#ffe9c9', color: DARK },
+  'Called and accepted': { background: '#d6f7dd', color: '#138045' },
+  'Ready to sustain': { background: '#ffe9c9', color: '#c25001' },
+  'Sustained': { background: '#e9e0ff', color: '#714cb6' },
+}
+
 /**
  * Where whoever holds a calling now is, with the Mantine color their name is
  * highlighted in once it's picked
